@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#1d2026">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Buscador SEN">
+  <title>Buscador SEN — Diagrama Unilineal</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <aside id="sidebar" class="sidebar" aria-label="Panel de búsqueda">
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-badge-wrap">
+            <div class="brand-badge" aria-hidden="true">SEN</div>
+            <span class="brand-version">v 1.00</span>
+          </div>
+          <div>
+            <h1>Buscador SEN</h1>
+            <p id="doc-subtitle" class="subtitle">Cargando índice…</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="btn-install" class="icon-btn icon-btn-accent hidden" type="button" title="Instalar app en dispositivo" aria-label="Instalar aplicación">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </button>
+          <button id="btn-qr" class="icon-btn" type="button" title="Abrir en celular (Código QR)" aria-label="Código QR para celular">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="3" height="3"/><line x1="21" y1="14" x2="21" y2="17"/><line x1="17" y1="21" x2="21" y2="21"/><line x1="14" y1="21" x2="14" y2="21"/></svg>
+          </button>
+          <button id="btn-collapse" class="icon-btn" type="button" title="Ocultar panel (Ctrl+B)" aria-label="Ocultar panel">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="search-section">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar subestación, línea, central, ID…" aria-label="Buscar en el diagrama">
+          <button id="btn-clear" class="clear-btn hidden" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
+          <kbd class="shortcut-hint" title="Atajo: Ctrl+K o /">/</kbd>
+        </div>
+
+        <div id="category-filters" class="category-filters" role="group" aria-label="Filtrar por categoría"></div>
+
+        <div class="region-row">
+          <label for="region-select" class="sr-only">Región</label>
+          <select id="region-select" aria-label="Filtrar por región">
+            <option value="-1">Todas las regiones (Norte → Sur)</option>
+          </select>
+          <button id="btn-go-region" class="btn-secondary" type="button" title="Centrar vista en la región seleccionada">Ir</button>
+        </div>
+      </div>
+
+      <div id="results-meta" class="results-meta">0 elementos</div>
+
+      <div id="results-list" class="results-list" role="listbox" aria-label="Resultados de búsqueda"></div>
+
+      <div class="sidebar-footer">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
+        <span><kbd>Enter</kbd> ubicar</span>
+        <span><kbd>F3</kbd> siguiente</span>
+      </div>
+      <div class="sidebar-signature">By Michael - NB &gamma;</div>
+    </aside>
+
+    <div id="sidebar-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <main id="viewport" class="viewport" aria-label="Visor del diagrama">
+      <button id="btn-expand" class="floating-expand hidden" type="button" title="Mostrar buscador (Ctrl+B)" aria-label="Mostrar buscador">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+        <span>Buscar</span>
+      </button>
+
+      <div id="nav-pill" class="nav-pill hidden" role="region" aria-label="Elemento seleccionado">
+        <div class="nav-pill-info">
+          <span id="nav-cat-dot" class="cat-dot"></span>
+          <strong id="nav-title" class="nav-title"></strong>
+          <span id="nav-region" class="nav-region"></span>
+        </div>
+        <div class="nav-pill-actions">
+          <span id="nav-counter" class="nav-counter">1 / 1</span>
+          <button id="btn-prev" class="pill-btn" type="button" title="Anterior (Shift+F3)" aria-label="Resultado anterior">&#9664;</button>
+          <button id="btn-next" class="pill-btn" type="button" title="Siguiente (F3)" aria-label="Siguiente resultado">&#9654;</button>
+          <button id="btn-center" class="pill-btn" type="button" title="Centrar nuevamente">Centrar</button>
+          <button id="btn-clear-sel" class="pill-btn pill-close" type="button" title="Quitar resaltado (Esc)" aria-label="Quitar resaltado">&times;</button>
+        </div>
+      </div>
+
+      <div id="map-stage" class="map-stage">
+        <div id="layer-paper" class="layer-paper"></div>
+        <div id="layer-base" class="layer-tiles"></div>
+        <div id="layer-active" class="layer-tiles"></div>
+        <div id="layer-overlay" class="layer-overlay">
+          <div id="highlight-box" class="highlight-box hidden">
+            <div class="highlight-ring"></div>
+            <div id="highlight-label" class="highlight-label"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="zoom-controls" role="group" aria-label="Controles de zoom">
+        <button id="btn-zoom-in" class="zoom-btn" type="button" title="Acercar (+)">+</button>
+        <button id="btn-zoom-out" class="zoom-btn" type="button" title="Alejar (-)">&minus;</button>
+        <button id="btn-fit" class="zoom-btn zoom-fit" type="button" title="Ver diagrama completo">Ajustar</button>
+        <span id="zoom-readout" class="zoom-readout">1.0x</span>
+      </div>
+
+      <div id="error-banner" class="error-banner hidden" role="alert"></div>
+    </main>
+  </div>
+
+  <div id="qr-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
+    <div class="qr-modal-card">
+      <div class="qr-modal-header">
+        <h2 id="qr-modal-title">Compartir e Instalar (QR)</h2>
+        <button id="btn-qr-close" class="icon-btn" type="button" title="Cerrar" aria-label="Cerrar">&times;</button>
+      </div>
+      <div id="qr-preview" class="qr-preview" aria-label="Código QR"></div>
+      <canvas id="qr-canvas" class="hidden"></canvas>
+      <p id="qr-hint" class="qr-hint"></p>
+      <label class="qr-url-label" for="qr-url-input">Enlace para compartir e instalar</label>
+      <input id="qr-url-input" class="qr-url-input" type="url" autocomplete="off" spellcheck="false" placeholder="http://192.168.x.x:8080/ o https://...">
+      <div class="qr-modal-actions">
+        <button id="btn-qr-share" class="btn-outline" type="button">Copiar enlace</button>
+        <button id="btn-qr-download" class="btn-primary" type="button">Descargar QR (.png)</button>
+      </div>
+      <p id="qr-copy-status" class="qr-copy-status hidden" aria-live="polite"></p>
+      <p class="qr-install-tip">
+        Al escanear este QR en el celular se abrirá directamente el asistente de instalación.<br>
+        <strong>Android:</strong> menú ⋮ → <em>Instalar app</em> · <strong>iPhone:</strong> Compartir ↑ → <em>Agregar a inicio</em>
+      </p>
+    </div>
+  </div>
+
+  <div id="install-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="install-modal-title">
+    <div class="qr-modal-card install-modal-card">
+      <div class="install-header">
+        <img src="icons/icon-192.png" class="install-app-icon" alt="Buscador SEN">
+        <div class="install-title-wrap">
+          <h2 id="install-modal-title">Instalar Buscador SEN</h2>
+          <span class="install-badge">v 1.00 &middot; By Michael - NB &gamma;</span>
+        </div>
+        <button id="btn-install-close" class="icon-btn" type="button" title="Cerrar" aria-label="Cerrar">&times;</button>
+      </div>
+      <p class="install-desc">Accede al diagrama unilineal del SEN directo desde tu pantalla de inicio.</p>
+      <button id="btn-install-now" class="btn-primary hidden" type="button">Instalar aplicación ahora</button>
+      <div id="install-steps" class="install-steps"></div>
+      <button id="btn-install-continue" class="btn-outline" type="button">Abrir en el navegador</button>
+    </div>
+  </div>
+
+  <script src="data/index.js"></script>
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
