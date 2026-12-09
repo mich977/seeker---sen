@@ -21,7 +21,7 @@
         <div class="brand">
           <div class="brand-badge-wrap">
             <div class="brand-badge" aria-hidden="true">SEN</div>
-            <span class="brand-version">v 1.01</span>
+            <span class="brand-version">v 1.09</span>
           </div>
           <div>
             <h1>Buscador SEN</h1>
@@ -41,28 +41,64 @@
         </div>
       </div>
 
-      <div class="search-section">
-        <div class="search-box">
-          <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-          <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar subestación, línea, central, ID…" aria-label="Buscar en el diagrama">
-          <button id="btn-clear" class="clear-btn hidden" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
-          <kbd class="shortcut-hint" title="Atajo: Ctrl+K o /">/</kbd>
-        </div>
-
-        <div id="category-filters" class="category-filters" role="group" aria-label="Filtrar por categoría"></div>
-
-        <div class="region-row">
-          <label for="region-select" class="sr-only">Región</label>
-          <select id="region-select" aria-label="Filtrar por región">
-            <option value="-1">Todas las regiones (Norte → Sur)</option>
-          </select>
-          <button id="btn-go-region" class="btn-secondary" type="button" title="Centrar vista en la región seleccionada">Ir</button>
-        </div>
+      <div class="sidebar-tabs" role="tablist" aria-label="Modo de panel">
+        <button id="tab-search" class="sidebar-tab active" type="button" role="tab" aria-selected="true" aria-controls="pane-search">Buscar</button>
+        <button id="tab-enel" class="sidebar-tab" type="button" role="tab" aria-selected="false" aria-controls="pane-enel">ENEL <span id="enel-tab-badge" class="tab-badge"></span></button>
       </div>
 
-      <div id="results-meta" class="results-meta">0 elementos</div>
+      <div id="pane-search" class="sidebar-pane" role="tabpanel" aria-labelledby="tab-search">
+        <div class="search-section">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Buscar subestación, línea, central, ID…" aria-label="Buscar en el diagrama">
+            <button id="btn-clear" class="clear-btn hidden" type="button" title="Limpiar búsqueda" aria-label="Limpiar búsqueda">&times;</button>
+            <kbd class="shortcut-hint" title="Atajo: Ctrl+K o /">/</kbd>
+          </div>
 
-      <div id="results-list" class="results-list" role="listbox" aria-label="Resultados de búsqueda"></div>
+          <div id="category-filters" class="category-filters" role="group" aria-label="Filtrar por categoría"></div>
+
+          <div class="region-row">
+            <label for="region-select" class="sr-only">Región</label>
+            <select id="region-select" aria-label="Filtrar por región">
+              <option value="-1">Todas las regiones (Norte → Sur)</option>
+            </select>
+            <button id="btn-go-region" class="btn-secondary" type="button" title="Centrar vista en la región seleccionada">Ir</button>
+          </div>
+        </div>
+
+        <div id="results-meta" class="results-meta">0 elementos</div>
+
+        <div id="results-list" class="results-list" role="listbox" aria-label="Resultados de búsqueda"></div>
+      </div>
+
+      <div id="pane-enel" class="sidebar-pane hidden" role="tabpanel" aria-labelledby="tab-enel">
+        <div class="enel-filter-wrap">
+          <div class="search-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input id="enel-filter-input" type="search" autocomplete="off" spellcheck="false" placeholder="Filtrar centrales o S/E Enel…" aria-label="Filtrar instalaciones ENEL">
+            <button id="btn-enel-clear" class="clear-btn hidden" type="button" title="Limpiar filtro ENEL" aria-label="Limpiar filtro ENEL">&times;</button>
+          </div>
+        </div>
+        <div id="enel-scroll" class="enel-scroll">
+          <div class="enel-section-header">MARCADORES ENEL</div>
+          <div id="enel-tree" class="enel-tree"></div>
+
+          <div class="bookmarks-section">
+            <div class="bookmarks-head">
+              <span class="enel-section-header">MIS MARCADORES</span>
+              <button id="btn-save-bookmark" class="btn-bookmark-add" type="button">+ Guardar posición</button>
+            </div>
+            <div id="bookmark-form" class="bookmark-form hidden">
+              <input id="bookmark-name-input" type="text" maxlength="60" placeholder="Nombre del marcador…">
+              <div class="bookmark-form-actions">
+                <button id="btn-bookmark-confirm" class="btn-primary" type="button">Guardar</button>
+                <button id="btn-bookmark-cancel" class="btn-outline" type="button">Cancelar</button>
+              </div>
+            </div>
+            <div id="bookmarks-list" class="bookmarks-list"></div>
+          </div>
+        </div>
+      </div>
 
       <div class="sidebar-footer">
         <span><kbd>↑</kbd><kbd>↓</kbd> navegar</span>
@@ -82,7 +118,7 @@
 
       <div id="nav-pill" class="nav-pill hidden" role="region" aria-label="Elemento seleccionado">
         <div class="nav-pill-info">
-          <span id="nav-cat-dot" class="cat-dot"></span>
+          <span id="nav-cat-dot" class="nav-cat-icon"></span>
           <strong id="nav-title" class="nav-title"></strong>
           <span id="nav-region" class="nav-region"></span>
         </div>
@@ -100,6 +136,11 @@
         <div id="layer-base" class="layer-tiles"></div>
         <div id="layer-active" class="layer-tiles"></div>
         <div id="layer-overlay" class="layer-overlay">
+          <svg id="enclosure-svg" class="enclosure-svg hidden" aria-hidden="true">
+            <polygon id="enclosure-glow" class="enclosure-glow"></polygon>
+            <polygon id="enclosure-poly" class="enclosure-poly"></polygon>
+          </svg>
+          <div id="enclosure-badge" class="enclosure-badge hidden"></div>
           <div id="highlight-box" class="highlight-box hidden">
             <div class="highlight-ring"></div>
             <div id="highlight-label" class="highlight-label"></div>
@@ -114,8 +155,27 @@
         <span id="zoom-readout" class="zoom-readout">1.0x</span>
       </div>
 
+      <button id="btn-chile-expand" class="floating-map-btn hidden" type="button" title="Mostrar mapa de Chile" aria-label="Mostrar mapa de Chile">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <span>Chile</span>
+      </button>
+
       <div id="error-banner" class="error-banner hidden" role="alert"></div>
     </main>
+
+    <div id="chile-backdrop" class="sidebar-backdrop hidden" aria-hidden="true"></div>
+
+    <aside id="chile-panel" class="chile-panel" aria-label="Mapa de Regiones de Chile">
+      <button id="btn-chile-toggle" class="chile-edge-tab" type="button" title="Ocultar o mostrar mapa de Chile" aria-label="Ocultar mapa de Chile">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+      <div class="chile-panel-header">
+        <h2>REGIONES DE CHILE</h2>
+        <div id="chile-region-label" class="chile-region-label">Todas las regiones</div>
+        <button id="btn-chile-all" class="chile-reset-btn hidden" type="button">Ver todas</button>
+      </div>
+      <div id="chile-map-wrap" class="chile-map-wrap"></div>
+    </aside>
   </div>
 
   <div id="qr-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="qr-modal-title">
@@ -147,7 +207,7 @@
         <img src="icons/icon-192.png" class="install-app-icon" alt="Buscador SEN">
         <div class="install-title-wrap">
           <h2 id="install-modal-title">Instalar Buscador SEN</h2>
-          <span class="install-badge">v 1.01 &middot; By Michael - NB &gamma;</span>
+          <span class="install-badge">v 1.09 &middot; By Michael - NB &gamma;</span>
         </div>
         <button id="btn-install-close" class="icon-btn" type="button" title="Cerrar" aria-label="Cerrar">&times;</button>
       </div>
@@ -159,6 +219,7 @@
   </div>
 
   <script src="data/index.js"></script>
+  <script src="chile-map.js"></script>
   <script src="qr.js"></script>
   <script src="app.js"></script>
 </body>

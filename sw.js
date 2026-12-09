@@ -1,9 +1,10 @@
-const CACHE_NAME = "sen-buscador-20261209-093424";
+const CACHE_NAME = "sen-buscador-20261209-172722";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./chile-map.js",
   "./qr.js",
   "./manifest.webmanifest",
   "./data/index.js",
