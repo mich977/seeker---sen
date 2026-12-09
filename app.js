@@ -1033,7 +1033,7 @@
     if (typeof navigator.share === "function") {
       navigator
         .share({
-          title: "Buscador SEN v 1.00",
+          title: "Buscador SEN v 1.01",
           text: "Instala el Buscador SEN (Diagrama Unilineal) en tu celular:",
           url: shareUrl
         })

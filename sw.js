@@ -1,4 +1,4 @@
-const CACHE_NAME = "sen-buscador-v1";
+const CACHE_NAME = "sen-buscador-20261209-093424";
 const CORE_ASSETS = [
   "./",
   "./index.html",
